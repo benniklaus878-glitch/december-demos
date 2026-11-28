@@ -63,7 +63,8 @@ h2{font-family:Italiana,serif;font-size:clamp(36px,4.4vw,54px);font-weight:400;l
 @media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.card .view{position:absolute;right:12px;bottom:12px;background:var(--indigo);color:#fff;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px}
 .card .ph{aspect-ratio:4/5;overflow:hidden;position:relative;background:#eee;cursor:pointer}
 .card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .card .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--hib);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
@@ -236,6 +237,33 @@ footer a{color:#AEB9E4;text-decoration:none;display:block;padding:3px 0}
 </div>
 </div></section>
 
+
+<section style="padding-top:0"><div class="wrap">
+<div class="label">The lookbook</div>
+<h2>December, worn four ways</h2>
+<p class="sub">Shot on customers and friends of the shop in Port Harcourt light — no studio, no filters doing the work.</p>
+<div class="moods">
+<figure class="mood" style="cursor:default"><img loading="lazy" src="img/sapphire.jpg" alt="Sapphire pleated gown worn out"><figcaption><b>The dinner entrance</b><span>Sapphire pleats, GRA at golden hour</span></figcaption></figure>
+<figure class="mood" style="cursor:default"><img loading="lazy" src="img/rack-model.jpg" alt="Choosing from the boutique rail"><figcaption><b>The Thursday rail</b><span>First pick belongs to the list</span></figcaption></figure>
+<figure class="mood" style="cursor:default"><img loading="lazy" src="img/trench.jpg" alt="Blush trench set worn in town"><figcaption><b>The work-to-evening switch</b><span>One set, two appointments</span></figcaption></figure>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="label">Size and fit</div>
+<h2>Our sizes, measured on real bodies</h2>
+<p class="sub" style="margin-bottom:30px">The chart below is the garment itself, measured flat in our GRA shop — not a supplier's guess. Between sizes? Order the larger; the tailor adjusts free within 48 hours on full-price pieces.</p>
+<div style="overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px">
+<table style="width:100%;border-collapse:collapse;font-size:15px;min-width:520px">
+<tr style="background:var(--indigo);color:#fff;text-align:left"><th style="padding:14px 18px">Size</th><th style="padding:14px 18px">Bust</th><th style="padding:14px 18px">Waist</th><th style="padding:14px 18px">Hip</th></tr>
+<tr><td style="padding:12px 18px;font-weight:600">8</td><td style="padding:12px 18px">33"</td><td style="padding:12px 18px">26"</td><td style="padding:12px 18px">36"</td></tr>
+<tr style="background:#ECEEF7"><td style="padding:12px 18px;font-weight:600">10</td><td style="padding:12px 18px">35"</td><td style="padding:12px 18px">28"</td><td style="padding:12px 18px">38"</td></tr>
+<tr><td style="padding:12px 18px;font-weight:600">12</td><td style="padding:12px 18px">37"</td><td style="padding:12px 18px">30"</td><td style="padding:12px 18px">40"</td></tr>
+<tr style="background:#ECEEF7"><td style="padding:12px 18px;font-weight:600">14</td><td style="padding:12px 18px">39"</td><td style="padding:12px 18px">32"</td><td style="padding:12px 18px">42"</td></tr>
+<tr><td style="padding:12px 18px;font-weight:600">16</td><td style="padding:12px 18px">41"</td><td style="padding:12px 18px">34"</td><td style="padding:12px 18px">44"</td></tr>
+</table>
+</div>
+</div></section>
 <section id="journal"><div class="wrap">
 <div class="label">The journal</div>
 <h2>Notes from the fitting room</h2>
@@ -325,10 +353,15 @@ footer a{color:#AEB9E4;text-decoration:none;display:block;padding:3px 0}
 <h3 id="mName"></h3>
 <p id="mPrice" style="font-size:21px;font-weight:600"></p>
 <p id="mNote" style="color:var(--mut);margin-top:10px;font-size:15px"></p>
+<p id="mDetail" style="color:#3E4257;margin-top:10px;font-size:14px;border-top:1px solid var(--line);padding-top:12px"></p>
+<p style="font-weight:600;margin-top:16px;font-size:14px">How many?</p>
+<div class="qty" style="margin:8px 0 4px"><button id="mMinus" type="button">−</button><b id="mQty" style="min-width:24px;text-align:center">1</b><button id="mPlus" type="button">+</button></div>
 <p style="font-weight:600;margin-top:18px;font-size:14px">Choose a size</p>
 <div class="sizes" id="mSizes"></div>
 <button class="add" id="mAdd" style="padding:15px 22px;width:100%;font-size:15px">Add to bag</button>
 <p style="font-size:12.5px;color:var(--mut);margin-top:12px">Free size swap within 3 days — unworn, tags on.</p>
+<p style="font-weight:600;margin-top:18px;font-size:14px">Pairs well with</p>
+<div id="mRelated" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px"></div>
 </div></div></div>
 
 <div class="toast" id="toast">Added to your bag</div>
@@ -352,17 +385,35 @@ const PRODUCTS=[
 {id:14,name:"Private Fitting & Styling Session",cat:"Extras",price:10000,img:"img/tailor.jpg",tag:"In-store service",note:"45 private minutes with our stylist and tailor — fittings, honest advice, alterations measured. The fee comes off any piece you buy.",sizes:["45 mins"]},
 {id:15,name:"The Boutique Rail — Gift Card",cat:"Extras",price:20000,img:"img/rack.jpg",tag:"Gift",note:"A ₦20,000 gift card for the woman who prefers to choose herself. Delivered on WhatsApp, valid 6 months.",sizes:["₦20,000"]}
 ];
+
+const DETAILS={
+1:"Fabric: lined crepe with a full skirt. Fit: true to size, cinched waist. Care: dry clean or gentle hand wash.",
+2:"Fabric: flowing chiffon over a satin lining. Fit: relaxed through the body. Care: dry clean only.",
+3:"Fabric: hand-pleated polyester that keeps its pleats. Fit: A-line, floor length. Care: cool hand wash, hang dry.",
+4:"Fabric: stretch knit, mid-weight. Fit: body-skimming, not tight. Care: machine wash cold, fold to store.",
+5:"Fabric: light trench cotton with a fitted under-dress. Fit: tailored. Care: dry clean the trench, wash the dress cold.",
+6:"Fabric: soft woven two-piece. Fit: relaxed shirt, straight skirt. Care: wash cold, iron warm.",
+7:"Material: full-grain leather, cotton lining. Fits: tablet, purse, makeup pouch. Care: wipe clean, condition monthly.",
+8:"Material: satin finish with detachable chain strap. Fits: phone, cards, lipstick. Care: wipe clean.",
+9:"Fabric: heavyweight cotton jersey. Fit: regular, pre-shrunk. Care: wash cold, do not bleach.",
+10:"Material: vintage denim, each jacket checked and steamed. Fit: varies by piece — ask on WhatsApp. Care: wash rarely, air often.",
+11:"Material: woven straw with grosgrain band. Fit: one size, inner drawstring. Care: keep dry, store stuffed.",
+12:"Assorted knits and denim staples, restocked weekly. Ask on WhatsApp for this week's pieces in your size.",
+13:"Fabric: straight-leg denim in stonewash and black. Fit: high rise, true waist. Care: wash inside-out, cold.",
+14:"A 45-minute private session in-store: fittings, honest styling advice, alterations measured. The fee comes off any piece you buy the same day.",
+15:"Delivered on WhatsApp as a redeemable code. Valid 6 months, usable in-store or on delivery orders."
+};
 const fmt=n=>"₦"+n.toLocaleString("en-NG");
-let cat="All", bag={}, current=null, curSize=null;
+let cat="All", bag={}, current=null, curSize=null, curQty=1;
 const grid=document.getElementById("grid");
 function render(){
  const list=PRODUCTS.filter(p=>cat==="All"||p.cat===cat);
  document.getElementById("count").textContent=`Showing ${list.length} of ${PRODUCTS.length} pieces`;
- grid.innerHTML=list.map(p=>`<article class="card">
-  <div class="ph" onclick="openModal(${p.id})"><img loading="lazy" src="${p.img}" alt="${p.name}">${p.tag?`<span class="tag">${p.tag}</span>`:""}</div>
-  <div class="bd"><h3 onclick="openModal(${p.id})">${p.name}</h3><p class="note">${p.note}</p>
+ grid.innerHTML=list.map(p=>`<article class="card" onclick="openModal(${p.id})">
+  <div class="ph"><img loading="lazy" src="${p.img}" alt="${p.name}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<span class="view">View piece</span></div>
+  <div class="bd"><h3>${p.name}</h3><p class="note">${p.note}</p>
   <div class="pr"><span><span class="price">${fmt(p.price)}</span>${p.old?` <span class="old">${fmt(p.old)}</span>`:""}</span>
-  <button class="add" onclick="quickAdd(${p.id})">Add to bag</button></div></div></article>`).join("");
+  <button class="add" onclick="event.stopPropagation();quickAdd(${p.id})">Add to bag</button></div></div></article>`).join("");
 }
 function setCat(c){cat=c;document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.cat===c));render()}
 document.getElementById("filters").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")setCat(e.target.dataset.cat)});
@@ -370,7 +421,10 @@ document.querySelectorAll(".mood").forEach(m=>m.addEventListener("click",()=>{se
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
 function addToBag(id,size){const key=id+"|"+size;bag[key]=bag[key]||{id,size,qty:0};bag[key].qty++;drawBag();toast("Added to your bag")}
 function quickAdd(id){const p=PRODUCTS.find(x=>x.id===id);addToBag(id,p.sizes[Math.min(1,p.sizes.length-1)])}
-function openModal(id){current=PRODUCTS.find(x=>x.id===id);curSize=current.sizes[0];
+function openModal(id){current=PRODUCTS.find(x=>x.id===id);curSize=current.sizes[0];curQty=1;document.getElementById("mQty").textContent="1";
+ document.getElementById("mDetail").textContent=DETAILS[id]||"";
+ const rel=PRODUCTS.filter(x=>x.id!==id&&(x.cat===current.cat||x.cat==="Extras")).slice(0,3);
+ document.getElementById("mRelated").innerHTML=rel.map(r=>`<div onclick="openModal(${r.id})" style="cursor:pointer"><img src="${r.img}" alt="${r.name}" style="width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:8px"><div style="font-size:12.5px;font-weight:600;margin-top:5px;line-height:1.25">${r.name}</div><div style="font-size:12.5px;color:var(--mut)">${fmt(r.price)}</div></div>`).join("");
  document.getElementById("mImg").src=current.img;document.getElementById("mCat").textContent=current.cat;
  document.getElementById("mName").textContent=current.name;
  document.getElementById("mPrice").innerHTML=fmt(current.price)+(current.old?` <span class="old" style="font-size:15px">${fmt(current.old)}</span>`:"");
@@ -378,7 +432,9 @@ function openModal(id){current=PRODUCTS.find(x=>x.id===id);curSize=current.sizes
  document.getElementById("mSizes").innerHTML=current.sizes.map((s,i)=>`<button class="${i===0?'on':''}" onclick="pickSize(this,'${s}')">${s}</button>`).join("");
  document.getElementById("modal").classList.add("on")}
 function pickSize(btn,s){curSize=s;document.querySelectorAll("#mSizes button").forEach(b=>b.classList.toggle("on",b===btn))}
-document.getElementById("mAdd").addEventListener("click",()=>{addToBag(current.id,curSize);document.getElementById("modal").classList.remove("on")});
+document.getElementById("mAdd").addEventListener("click",()=>{for(let i=0;i<curQty;i++)addToBag(current.id,curSize);document.getElementById("modal").classList.remove("on");openDrawer()});
+document.getElementById("mMinus").addEventListener("click",()=>{curQty=Math.max(1,curQty-1);document.getElementById("mQty").textContent=curQty});
+document.getElementById("mPlus").addEventListener("click",()=>{curQty=Math.min(9,curQty+1);document.getElementById("mQty").textContent=curQty});
 document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("modal").classList.remove("on"));
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.classList.remove("on")});
 function drawBag(){
@@ -398,7 +454,8 @@ function drawBag(){
 function chQty(k,d){bag[k].qty+=d;if(bag[k].qty<1)delete bag[k];drawBag()}
 function rmItem(k){delete bag[k];drawBag()}
 const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim");
-document.getElementById("openBag").addEventListener("click",()=>{drawer.classList.add("on");scrim.classList.add("on")});
+function openDrawer(){drawer.classList.add("on");scrim.classList.add("on")}
+document.getElementById("openBag").addEventListener("click",openDrawer);
 document.getElementById("closeBag").addEventListener("click",()=>{drawer.classList.remove("on");scrim.classList.remove("on")});
 scrim.addEventListener("click",()=>{drawer.classList.remove("on");scrim.classList.remove("on")});
 render();drawBag();
