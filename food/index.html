@@ -59,7 +59,19 @@ h2{font-family:Archivo,sans-serif;font-size:clamp(32px,4.4vw,50px);line-height:1
 .count{color:var(--mut);font-size:14px;margin-bottom:26px}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 @media(max-width:880px){.menu{grid-template-columns:1fr}}
-.dish{display:grid;grid-template-columns:104px 1fr auto;gap:17px;padding:22px 0;border-bottom:1.5px dashed var(--line);align-items:center}
+.dish{display:grid;grid-template-columns:104px 1fr auto;gap:17px;padding:22px 0;border-bottom:1.5px dashed var(--line);align-items:center;cursor:pointer}
+.dish .look{font-size:12.5px;font-weight:700;color:var(--red);display:block;margin-top:5px}
+.dmodal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;background:rgba(20,12,6,.62)}
+.dmodal.on{display:grid}
+.dmodal .box{background:#fff;width:min(760px,100%);max-height:92vh;overflow-y:auto;border-radius:18px;position:relative}
+.dmodal .box>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.dmodal .info{padding:26px}
+.dmodal h3{font-family:Archivo,sans-serif;font-size:29px;line-height:1.1}
+.dmodal .x{position:absolute;top:10px;right:10px;background:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
+.dmodal .meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.dmodal .meta span{background:var(--paper2);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.dmodal .qrow{display:flex;align-items:center;gap:16px;margin:18px 0}
+.dmodal .addbig{flex:1;background:var(--red);color:#fff;border:0;border-radius:999px;padding:15px;font-weight:800;font-size:15.5px}
 .dish img{width:104px;height:104px;object-fit:cover;border-radius:14px;border:1.5px solid var(--ink)}
 .dish h3{font-family:Archivo,sans-serif;font-size:18.5px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .dish .hot{background:var(--red);color:#fff;font-family:Inter;font-size:10.5px;border-radius:5px;padding:2.5px 8px;font-weight:700;letter-spacing:.05em}
@@ -234,6 +246,28 @@ footer a{color:var(--mut);text-decoration:none;display:block;padding:3px 0}
 </div>
 </div></section>
 
+
+<section style="padding-top:0"><div class="wrap">
+<span class="kick">Today at the grill</span>
+<h2>The board changes with the morning catch</h2>
+<p class="sub">This is the board as it stands most days. The day's actual fish list goes up on our WhatsApp status by 10am — when a line sells out, we strike it there first.</p>
+<div class="steps">
+<div class="step"><div class="n">F</div><h3>Today's fish</h3><p>Croaker and mackerel every day. Tilapia when the morning boats are kind. Catfish on Saturdays. If it is not fresh, it is not on the board — we would rather close the grill early.</p></div>
+<div class="step"><div class="n">S</div><h3>Sauce heat, honestly</h3><p>House sauce: hot. Not "Nigerian hot" as a warning label — properly hot. Ask for the mild pot on WhatsApp and we will make your portion gentle without comment.</p></div>
+<div class="step"><div class="n">B</div><h3>Bole, all day</h3><p>Three roasts a day: morning, midday and the evening batch at five. The five o'clock bole is the one the after-work queue is made of.</p></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="kick">Catering</span>
+<h2>We bring the grill to your event</h2>
+<p class="sub">Weddings, birthdays, office parties and church programmes from 50 guests. The grill station is set up on site — your guests watch their bole roast. Two weeks' notice in December.</p>
+<div class="deals">
+<article class="deal"><div class="bd"><h3>The Gathering — 50 guests</h3><p>Bole and fish station, two grill hands, sauces and onion salad. You provide the crowd; we provide the smoke.</p><div class="pr"><span><b>₦185,000</b></span><button onclick="askCatering('The Gathering, 50 guests')">Ask on WhatsApp</button></div></div></article>
+<article class="deal"><div class="bd"><h3>The Celebration — 100 guests</h3><p>Everything in The Gathering plus a jollof and dodo station and a third grill hand for the rush.</p><div class="pr"><span><b>₦340,000</b></span><button onclick="askCatering('The Celebration, 100 guests')">Ask on WhatsApp</button></div></div></article>
+<article class="deal"><div class="bd"><h3>The Full Ground — 200 guests</h3><p>Two grill stations, jollof station, drinks cooling and our full crew. The stadium treatment, at your venue.</p><div class="pr"><span><b>₦620,000</b></span><button onclick="askCatering('The Full Ground, 200 guests')">Ask on WhatsApp</button></div></div></article>
+</div>
+</div></section>
 <section id="faq" style="padding-top:0"><div class="wrap">
 <span class="kick">Good questions</span>
 <h2>Before you order</h2>
@@ -273,6 +307,21 @@ footer a{color:var(--mut);text-decoration:none;display:block;padding:3px 0}
 <p style="margin-top:32px;font-size:13px">© 2026 Bole City · Photography: Pexels (free to use)</p>
 </div></footer>
 
+
+<div class="dmodal" id="dmodal"><div class="box">
+<button class="x" id="closeDish">✕</button>
+<img id="dImg" src="" alt="">
+<div class="info">
+<h3 id="dName"></h3>
+<p id="dPrice" style="font-size:21px;font-weight:800;color:var(--red2);margin-top:4px"></p>
+<p id="dDesc" style="color:var(--mut);margin-top:10px"></p>
+<div class="meta" id="dMeta"></div>
+<div class="qrow">
+<div class="stepper"><button id="dMinus">−</button><span class="n" id="dQty">1</span><button id="dPlus">+</button></div>
+<button class="addbig" id="dAdd">Add to tray</button>
+</div>
+<p style="font-size:12.5px;color:var(--mut)">Grilled to order when we confirm on WhatsApp. Nothing is charged on this page.</p>
+</div></div></div>
 <div class="traybar" id="traybar">
 <div class="info"><b id="trayCount">0 items</b><span>Review to send your order</span></div>
 <div class="tot" id="trayTotal">₦0</div>
@@ -318,12 +367,12 @@ function qty(id){return tray[id]?tray[id].qty:0}
 function render(){
  const list=MENU.filter(m=>cat==="All"||m.cat===cat);
  document.getElementById("count").textContent=`Showing ${list.length} of ${MENU.length} items`;
- grid.innerHTML=list.map(m=>`<div class="dish">
+ grid.innerHTML=list.map(m=>`<div class="dish" onclick="openDish(${m.id})">
   <img loading="lazy" src="${m.img}" alt="${m.name}">
-  <div><h3>${m.name}${m.hot?`<span class="hot">${m.hot}</span>`:""}</h3><p>${m.note}</p></div>
+  <div><h3>${m.name}${m.hot?`<span class="hot">${m.hot}</span>`:""}</h3><p>${m.note}</p><span class="look">Tap to see it properly</span></div>
   <div class="right"><span class="pr">${fmt(m.price)}</span>
-  ${qty(m.id)===0?`<button class="addbtn" onclick="add(${m.id})">Add +</button>`:
-  `<div class="stepper"><button onclick="add(${m.id},-1)">−</button><span class="n">${qty(m.id)}</span><button onclick="add(${m.id},1)">+</button></div>`}
+  ${qty(m.id)===0?`<button class="addbtn" onclick="event.stopPropagation();add(${m.id})">Add +</button>`:
+  `<div class="stepper" onclick="event.stopPropagation()"><button onclick="add(${m.id},-1)">−</button><span class="n">${qty(m.id)}</span><button onclick="add(${m.id},1)">+</button></div>`}
   </div></div>`).join("");
  drawTray();
 }
@@ -339,6 +388,7 @@ function add(id,d=1){
  tray[id].qty+=d; if(tray[id].qty<1)delete tray[id];
  if(d>0)toast("Added to your tray"); render();
 }
+function askCatering(pkg){const msg=`Hello Bole City, I want to ask about catering — ${pkg}. My event date is: `;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank")}
 function addCombo(name,price){comboSeq++;tray[comboSeq]={name:name+" (Combo)",price,qty:1};toast(name+" added");render();window.scrollTo({top:0,behavior:"smooth"})}
 function totals(){let c=0,t=0;for(const id in tray){c+=tray[id].qty;t+=tray[id].qty*tray[id].price}return{c,t}}
 function drawTray(){
@@ -358,6 +408,38 @@ document.getElementById("reviewBtn").addEventListener("click",()=>{
 });
 document.getElementById("closeSheet").addEventListener("click",()=>document.getElementById("sheet").classList.remove("on"));
 document.getElementById("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")e.target.classList.remove("on")});
+
+const DESC={
+1:["The full Bole City handshake: one whole fish off the coals, two roasted bole, our pepper sauce and a sharp onion salad. Built for two people who actually like each other.","Feeds 2","Sauce: hot","Ready in 35–40 min"],
+2:["Where it all started in 2018. Two big bole roasted until the skin blisters, split open, with the pepper sauce that has a reputation of its own and groundnut on the side.","Feeds 1","Sauce: hot","Ready in 25 min"],
+3:["Croaker marinated overnight in our spice mix, grilled over charcoal and rested before it meets the plate. Flesh stays white and soft; the skin takes the smoke.","Feeds 1–2","Mild spice","Ready in 35 min"],
+4:["Mackerel the way the street taught us, done with restaurant discipline: crisp skin, soft middle, no yesterday's fish. Ask for extra sauce — everyone does.","Feeds 1","Sauce: hot","Ready in 30 min"],
+5:["The chef's own plate: grilled fish with the day's sides arranged properly. What the staff eat when the rush ends.","Feeds 1","Chef's pick","Ready in 30 min"],
+6:["A thick fish steak in pepper glaze, grilled hard and rested on the board so the juices stay in. For people who find whole fish fiddly.","Feeds 1","Pepper glaze: medium-hot","Ready in 30 min"],
+7:["Ribs cooked slow first, then finished over charcoal with a sticky glaze. They fall off the bone — we have watched it happen roughly nine thousand times.","Feeds 1–2","Glaze: sweet-hot","Ready in 30 min"],
+8:["Six wings in pepper glaze, served with bole sticks or fries. The match-day order, but it works on Tuesdays too.","Feeds 1","Glaze: medium-hot","Ready in 25 min"],
+9:["Four charcoal skewers with onions and peppers between the meat. Suya spice on request — say the word on WhatsApp.","Feeds 1","Suya spice optional","Ready in 25 min"],
+10:["One board, everything we grill: ribs, wings, skewers and fish pieces for the middle of the table. Feeds three to four without negotiation.","Feeds 3–4","Mixed heat","Ready in 40 min"],
+11:["Smoky party jollof — the kind with the crust people fight over — with fried plantain cubes and one grilled chicken piece.","Feeds 1","Smoky","Ready in 20 min"],
+12:["Prawns and fish folded through spiced rice, cooked Friday from noon. When the pan empties we close it — usually by three.","Feeds 1","Fridays only","Ready in 20 min"],
+13:["Sweet ripe plantain, fried golden in small batches through the day. Order it as a side or eat it standing at the counter like the staff do.","Feeds 1","Sweet","Ready in 15 min"],
+14:["The gentle plate from our grill: salmon with light seasoning for when pepper is not the plan. Seasonal, so confirm on WhatsApp first.","Feeds 1","Mild","Ask on WhatsApp"],
+15:["A full extra pot of the house pepper sauce. Regulars order it for the bole at home. You will not regret it.","Take home","Very hot","Ready now"],
+16:["One more roasted bole, because the first two are spoken for. Split it, sauce it, thank yourself.","Feeds 1","Sauce separate","Ready in 20 min"]
+};
+let curDish=null, curDQ=1;
+function openDish(id){const m=MENU.find(x=>x.id===id);curDish=m;curDQ=1;document.getElementById("dQty").textContent="1";
+ document.getElementById("dImg").src=m.img;document.getElementById("dName").textContent=m.name;
+ document.getElementById("dPrice").textContent=fmt(m.price);
+ const d=DESC[id]||[m.note,"","",""];document.getElementById("dDesc").textContent=d[0];
+ document.getElementById("dMeta").innerHTML=d.slice(1).filter(Boolean).map(s=>`<span>${s}</span>`).join("");
+ document.getElementById("dAdd").textContent="Add to tray — "+fmt(m.price);
+ document.getElementById("dmodal").classList.add("on")}
+document.getElementById("closeDish").addEventListener("click",()=>document.getElementById("dmodal").classList.remove("on"));
+document.getElementById("dmodal").addEventListener("click",e=>{if(e.target.id==="dmodal")e.target.classList.remove("on")});
+document.getElementById("dMinus").addEventListener("click",()=>{curDQ=Math.max(1,curDQ-1);document.getElementById("dQty").textContent=curDQ;document.getElementById("dAdd").textContent="Add to tray — "+fmt(curDish.price*curDQ)});
+document.getElementById("dPlus").addEventListener("click",()=>{curDQ=Math.min(20,curDQ+1);document.getElementById("dQty").textContent=curDQ;document.getElementById("dAdd").textContent="Add to tray — "+fmt(curDish.price*curDQ)});
+document.getElementById("dAdd").addEventListener("click",()=>{for(let i=0;i<curDQ;i++)add(curDish.id,1);document.getElementById("dmodal").classList.remove("on");document.getElementById("sheet").classList.remove("on");window.scrollTo({top:document.getElementById("menu").offsetTop-70,behavior:"smooth"})});
 render();
 </script>
 </body>
