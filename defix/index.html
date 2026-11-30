@@ -10,53 +10,86 @@
 html{scroll-behavior:smooth}
 body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.55;font-size:16.5px}
 img{display:block;max-width:100%}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-h1,h2{font-family:var(--disp);line-height:1.08;font-weight:var(--dispw)}
-h2{font-size:clamp(27px,4.4vw,40px);margin-bottom:12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--disp);line-height:1.06;font-weight:var(--dispw)}
+h2{font-size:clamp(28px,4.6vw,42px);margin-bottom:12px}
 .label{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:12px}
-.sub{color:var(--mut);max-width:620px}
+.sub{color:var(--mut);max-width:640px}
 header.site{position:sticky;top:0;z-index:40;background:var(--hdr);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px}
 .logo{font-family:var(--disp);font-size:21px;font-weight:var(--dispw);color:var(--ink);text-decoration:none}
 .logo small{display:block;font-family:var(--body);font-size:10.5px;letter-spacing:.18em;color:var(--mut);font-weight:600}
 .bagbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 19px;font-weight:700;cursor:pointer;font-size:14.5px}
-section{padding:64px 0}
+section{padding:70px 0}
 .strip{background:var(--strip);color:var(--stripink)}
-.strip .wrap{display:flex;gap:14px;flex-wrap:wrap;padding-top:15px;padding-bottom:15px;font-size:14.5px;font-weight:600}
-.strip span{flex:1;min-width:190px}
+.strip .wrap{display:flex;gap:12px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;font-size:14.5px;font-weight:600}
+.strip span{flex:1;min-width:180px}
 .btn{display:inline-block;background:var(--acc);color:var(--onacc);padding:15px 30px;border-radius:var(--rad);font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.wa{background:#1FA855;color:#fff}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 8px}
 .filters button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 19px;border-radius:999px;font-weight:600;cursor:pointer;font-size:14.5px}
 .filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{color:var(--mut);font-size:14px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
+.grid.feat{grid-template-columns:repeat(auto-fill,minmax(245px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:var(--sh)}
-.card .ph{position:relative;aspect-ratio:4/4.6;overflow:hidden;background:#ddd}
+.card .ph{position:relative;aspect-ratio:4/4.5;overflow:hidden;background:#ddd}
 .card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .card .tag{position:absolute;left:12px;top:12px;background:var(--acc);color:var(--onacc);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
 .card .view{position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px}
 .card .bd{padding:16px 17px 18px;display:flex;flex-direction:column;gap:5px;flex:1}
 .card h3{font-size:17px;line-height:1.25}
-.card .note{color:var(--mut);font-size:13.5px;flex:1}
-.card .pr{display:flex;align-items:center;justify-content:space-between;margin-top:9px;gap:8px}
+.card .note{color:var(--mut);font-size:13.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chips span{font-size:11.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
+.card .pr{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:11px;gap:8px}
 .price{font-weight:800;font-size:17px}
 .old{color:var(--mut);text-decoration:line-through;font-size:14px;font-weight:500}
 .add{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:13.5px;white-space:nowrap}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-top:30px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:26px;box-shadow:var(--sh)}
-.tile h3{font-size:19px;margin-bottom:8px}
-.tile p{color:var(--mut);font-size:15px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:30px}
+.cat{position:relative;border-radius:var(--rad);overflow:hidden;cursor:pointer;aspect-ratio:4/3;border:0;padding:0;text-align:left}
+.cat img{width:100%;height:100%;object-fit:cover}
+.cat div{position:absolute;inset:auto 0 0 0;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
+.cat b{font-size:20px;display:block}
+.cat span{font-size:13.5px;opacity:.9}
+.band{position:relative;border-radius:var(--rad);overflow:hidden}
+.band img{width:100%;height:min(56vh,470px);object-fit:cover;object-position:50% 30%}
+.band div{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.66),transparent 65%);display:flex;flex-direction:column;justify-content:center;padding:34px;color:#fff}
+.band h3{font-family:var(--disp);font-size:clamp(24px,3.6vw,38px);max-width:480px;line-height:1.12}
+.band p{max-width:430px;margin-top:10px;opacity:.92}
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+.story img{border-radius:var(--rad);width:100%;aspect-ratio:4/3.4;object-fit:cover;box-shadow:var(--sh)}
+.hours{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:24px 26px;margin-top:26px;box-shadow:var(--sh)}
+.hours h3{font-size:17px;margin-bottom:10px}
+.hours .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1.5px dashed var(--line);font-size:15px}
+.hours .row:last-child{border-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:32px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:26px;box-shadow:var(--sh)}
+.step .n{font-family:var(--disp);font-size:44px;font-weight:var(--dispw);color:var(--acc);line-height:1}
+.step h3{font-size:18px;margin:12px 0 7px}
+.step p{color:var(--mut);font-size:14.5px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:28px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--rad)}
 .tst{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:30px}
 .tst figure{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:26px;box-shadow:var(--sh)}
+.tst .stars{color:#E9A319;letter-spacing:3px;font-size:15px;margin-bottom:11px}
 .tst blockquote{font-size:16.5px}
 .tst figcaption{margin-top:13px;color:var(--mut);font-size:14px;font-weight:600}
-.faq{max-width:760px}
+.listblock{background:var(--ink);color:var(--bg);border-radius:calc(var(--rad) + 6px);padding:44px 34px;text-align:left}
+.listblock h2{color:var(--bg)}
+.listblock p{opacity:.85;max-width:520px;margin-bottom:24px}
+.faq{max-width:780px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:19px 22px;margin-bottom:12px}
 .faq summary{font-weight:700;cursor:pointer;font-size:16.5px}
 .faq p{color:var(--mut);margin-top:9px;font-size:15px}
-footer{background:var(--ink);color:var(--bg);padding:52px 0 38px}
-footer a{color:var(--bg)}
+footer{background:var(--ink);color:var(--bg);padding:60px 0 34px;margin-top:0}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:36px}
+footer h4{font-size:13px;letter-spacing:.15em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+footer a{color:var(--bg);text-decoration:none;display:block;padding:4px 0;opacity:.9}
+footer .giant{font-family:var(--disp);font-weight:var(--dispw);font-size:clamp(44px,10.5vw,138px);line-height:.95;opacity:.14;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+footer .fine{font-size:13px;opacity:.6;margin-top:22px}
+.wafloat{position:fixed;right:18px;bottom:18px;z-index:55;background:#1FA855;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:25px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.3)}
 .modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;background:rgba(10,8,6,.62)}
 .modal.on{display:grid}
 .modal .box{background:var(--card);width:min(880px,100%);max-height:92vh;overflow-y:auto;border-radius:calc(var(--rad) + 4px);display:grid;grid-template-columns:1fr 1fr;position:relative}
@@ -91,9 +124,9 @@ footer a{color:var(--bg)}
 .scrim.on{display:block}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:13px 24px;border-radius:999px;font-weight:600;z-index:90;transition:transform .3s;max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
-@media(max-width:760px){.modal .box{grid-template-columns:1fr}.modal .box>img{max-height:300px;min-height:0}section{padding:46px 0}}
+@media(max-width:820px){.story{grid-template-columns:1fr}.modal .box{grid-template-columns:1fr}.modal .box>img{max-height:300px;min-height:0}footer .cols{grid-template-columns:1fr 1fr}section{padding:50px 0}}
 
-header.site .logo{color:#fff}header.site .logo small{color:#9FD8D4}.bagbtn{background:#F06423;color:#fff}h1,h2{letter-spacing:-.02em}.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+header.site .logo{color:#fff}header.site .logo small{color:#9FD8D4}.bagbtn{background:#F06423;color:#fff}h1,h2{letter-spacing:-.02em}.grid{grid-template-columns:repeat(auto-fill,minmax(218px,1fr))}
 </style></head><body>
 <header class="site"><div class="wrap">
 <a class="logo" href="#">Defix Variety Stores<small>PORT HARCOURT · NATIONWIDE DELIVERY</small></a>
@@ -101,36 +134,82 @@ header.site .logo{color:#fff}header.site .logo small{color:#9FD8D4}.bagbtn{backg
 </div></header>
 <section style="padding:56px 0 0"><div class="wrap">
 <div class="label">Unisex thrift · Wholesale bales · Nationwide delivery</div>
-<h1 style="font-size:clamp(42px,7.5vw,78px);max-width:900px">One store. Everybody's size. Reseller prices too.</h1>
+<h1 style="font-size:clamp(42px,7.5vw,78px);max-width:920px">One store. Everybody's size. Reseller prices too.</h1>
 <p style="color:var(--mut);font-size:19px;margin:20px 0 30px;max-width:600px">Defix sells unisex thrift to wearers and bales to resellers — retail pieces priced on the page, wholesale priced on WhatsApp, delivered anywhere in Nigeria.</p>
-<a class="btn" href="#shop">Shop the pieces</a>
-<img src="img/hero.jpg" alt="Defix Variety Stores" style="width:100%;height:min(52vh,440px);object-fit:cover;object-position:50% 30%;border-radius:var(--rad);margin-top:38px;box-shadow:var(--sh)">
+<a class="btn" href="#shop">Shop the pieces</a> <a class="btn ghost" href="https://wa.me/2347026733461" target="_blank" rel="noopener">Ask on WhatsApp</a>
+<img src="img/store-wide.jpg" alt="Defix Variety Stores" style="width:100%;height:min(54vh,460px);object-fit:cover;object-position:50% 30%;border-radius:var(--rad);margin-top:38px;box-shadow:var(--sh)">
 </div></section>
-<div class="strip"><div class="wrap"><span>Retail + wholesale — one shop</span><span>Nationwide delivery, waybill or door</span><span>PH delivery — ₦1,500 flat</span></div></div>
-<section id="shop"><div class="wrap">
-<div class="label">The shop</div><h2>Shop retail</h2><p class="sub">Tap any piece to see it properly. Buying to resell? The wholesale tile below is yours.</p>
+<div class="strip"><div class="wrap"><span>Retail + wholesale — one shop</span><span>Bale pricing from 20 pieces</span><span>Nationwide delivery</span><span>PH delivery — ₦1,500 flat</span></div></div>
+
+<section><div class="wrap">
+<div class="label">Selected pieces</div><h2>Fast movers, both sides of the counter</h2><p class="sub">The pieces wearers and resellers fight over first — priced in the open.</p>
+<div class="grid feat" id="feat" style="margin-top:28px"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="label">Browse</div><h2>Shop by category</h2>
+<div class="cats"><button class="cat" onclick="setCat('Men')"><img loading="lazy" src="img/mirror-fit.jpg" alt="Men"><div><b>Men</b><span>Tees, jackets, shirts — from ₦5,000</span></div></button><button class="cat" onclick="setCat('Women')"><img loading="lazy" src="img/denim-stack2.jpg" alt="Women"><div><b>Women</b><span>Jeans, sets, tees — from ₦4,200</span></div></button><button class="cat" onclick="setCat('Variety')"><img loading="lazy" src="img/man-shirt.jpg" alt="Variety"><div><b>Variety</b><span>Sneakers, accessories — from ₦3,500</span></div></button></div>
+</div></section>
+
+<section id="shop" style="padding-top:0"><div class="wrap">
+<div class="label">The full shop</div><h2>Shop retail</h2><p class="sub">Tap any piece to see it properly. Buying to resell? The wholesale lane is in the tiles and the footer.</p>
 <div class="filters" id="filters"><button class="on" data-cat="All">All</button><button data-cat="Men">Men</button><button data-cat="Women">Women</button><button data-cat="Variety">Variety</button></div>
 <p class="count" id="count"></p>
 <div class="grid" id="grid"></div>
 </div></section>
+
 <section style="padding-top:0"><div class="wrap">
-<div class="label">Retail and wholesale</div><h2>Wearers buy one. Resellers buy the bale.</h2><p class="sub" style="max-width:720px">Defix Variety Stores runs both sides of thrift: single pieces for people who wear clothes, and graded bales for people who sell them. The retail side is on this page with prices in the open. The wholesale side runs on WhatsApp — today's bale list, grades and per-piece prices at 20, 50 and 100 pieces — and ships nationwide, the same way our resellers from Aba to Abuja already restock.</p>
-<div class="cols"><div class="tile"><h3>Wholesale, properly</h3><p>Bales graded and counted in front of you on video call before payment. No sealed-bale gambling.</p></div><div class="tile"><h3>Nationwide delivery</h3><p>Waybill to any state, door delivery in PH. Costs confirmed before you pay, always.</p></div><div class="tile"><h3>Retail honesty</h3><p>Single pieces are Grade A, priced on the page. What you see is the piece you get.</p></div></div>
+<div class="band"><img loading="lazy" src="img/vintage-shop.jpg" alt="Defix Variety Stores"><div><h3>The bale hall, without the hall.</h3><p>Our buyers walk the hall weekly. You shop the winners — retail here, wholesale on WhatsApp.</p></div></div>
 </div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="label">Retail and wholesale</div>
+<div class="story"><div>
+<h2>Wearers buy one. Resellers buy the bale.</h2>
+<p style="color:var(--mut);margin-bottom:16px">Defix Variety Stores runs both sides of thrift: single pieces for people who wear clothes, and graded bales for people who sell them. The retail side lives on this page with prices in the open — no DM-for-price, no stories.</p>
+<p style="color:var(--mut)">The wholesale side runs on WhatsApp: today's bale list, grades, and per-piece prices at 20, 50 and 100 pieces. Every bale is graded and counted on a video call with you before you pay — no sealed-bale gambling — then shipped nationwide, the way our resellers from Aba to Abuja already restock.</p>
+<div class="hours"><h3>Good to know</h3><div class="row"><span>Open</span><b>Every day · 8:30am – 8pm</b></div><div class="row"><span>Wholesale desk</span><b>WhatsApp · bale list daily by 10am</b></div><div class="row"><span>Delivery</span><b>PH ₦1,500 flat · Nationwide by waybill</b></div><div class="row"><span>Bale minimum</span><b>20 pieces for bale pricing</b></div></div>
+</div>
+<img loading="lazy" src="img/store-wide.jpg" alt="Inside Defix Variety Stores">
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="label">How it works</div><h2>Retail or wholesale, same four steps</h2>
+<div class="steps"><div class="step"><div class="n">01</div><h3>Pick your pieces</h3><p>Tap any piece to see it properly — sizes, fit notes and the real price. Add the ones you want to your bag.</p></div><div class="step"><div class="n">02</div><h3>Send the bag to WhatsApp</h3><p>One tap sends the whole order to our WhatsApp, itemised. Nothing is charged on this page.</p></div><div class="step"><div class="n">03</div><h3>We confirm, you pay</h3><p>We reply confirming every piece is available, plus delivery. You pay only after that confirmation.</p></div><div class="step"><div class="n">04</div><h3>It reaches you</h3><p>Same-day rider within Port Harcourt, or pick up at the shop. Wrong size? The swap rule is in the FAQ.</p></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="label">The store</div><h2>Rails, bales and the variety counter</h2>
+<div class="gal"><img loading="lazy" src="img/store-wide.jpg" alt="Defix Variety Stores gallery"><img loading="lazy" src="img/vintage-shop.jpg" alt="Defix Variety Stores gallery"><img loading="lazy" src="img/rack-color.jpg" alt="Defix Variety Stores gallery"><img loading="lazy" src="img/denim-stack2.jpg" alt="Defix Variety Stores gallery"><img loading="lazy" src="img/man-shirt.jpg" alt="Defix Variety Stores gallery"><img loading="lazy" src="img/woman-shopping.jpg" alt="Defix Variety Stores gallery"></div>
+</div></section>
+
 <section style="padding-top:0"><div class="wrap">
 <div class="label">Word on the street</div><h2>From the trade</h2>
-<div class="tst"><figure><blockquote>“I restock my Aba shop from Defix bales. The grading is what they say it is.”</blockquote><figcaption>Chinedu O. — Reseller, Aba</figcaption></figure><figure><blockquote>“Bought one hoodie retail, came back for a bale. That is the review.”</blockquote><figcaption>Fatima B. — Abuja</figcaption></figure><figure><blockquote>“Delivery to Choba was same-day. ₦1,500, no stories.”</blockquote><figcaption>Wisdom T. — Choba</figcaption></figure></div>
+<div class="tst"><figure><div class="stars">★★★★★</div><blockquote>“I restock my Aba shop from Defix bales. The grading is what they say it is.”</blockquote><figcaption>Chinedu O. — Reseller, Aba</figcaption></figure><figure><div class="stars">★★★★★</div><blockquote>“Bought one hoodie retail, came back for a bale. That is the review.”</blockquote><figcaption>Fatima B. — Abuja</figcaption></figure><figure><div class="stars">★★★★★</div><blockquote>“Delivery to Choba was same-day. ₦1,500, no stories.”</blockquote><figcaption>Wisdom T. — Choba</figcaption></figure></div>
 </div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="listblock"><div class="label" style="color:var(--acc)">Wholesale desk</div>
+<h2>Today's bale list is ready</h2><p>Grades and per-piece prices at 20, 50 and 100 pieces — with a video-call count before you pay. The list refreshes daily by 10am.</p>
+<a class="btn wa" href="https://wa.me/2347026733461?text=Hello%20Defix%20Variety%20Stores%2C%20send%20me%20today's%20bale%20list." target="_blank" rel="noopener">Join on WhatsApp</a></div>
+</div></section>
+
 <section style="padding-top:0"><div class="wrap faq">
 <div class="label">Good to know</div><h2>Questions, answered straight</h2>
-<details><summary>How do wholesale bales work?</summary><p>Message us on WhatsApp for today's bale list. We grade and count on a video call with you before you pay — no sealed-bale gambling.</p></details><details><summary>How do I order retail?</summary><p>Add to bag, send to WhatsApp, confirm, pay. PH delivery ₦1,500 flat; nationwide by waybill at cost.</p></details><details><summary>Minimum wholesale order?</summary><p>20 pieces for bale pricing. Below that, retail prices on this page apply.</p></details>
+<details><summary>How do wholesale bales work?</summary><p>Message us on WhatsApp for today's bale list. We grade and count on a video call with you before you pay — no sealed-bale gambling.</p></details><details><summary>How do I order retail?</summary><p>Add to bag, send to WhatsApp, confirm, pay. PH delivery ₦1,500 flat; nationwide by waybill at cost.</p></details><details><summary>Minimum wholesale order?</summary><p>20 pieces for bale pricing. Below that, retail prices on this page apply.</p></details><details><summary>Do you deliver outside Port Harcourt?</summary><p>Yes — waybill to any state. The cost is confirmed on WhatsApp before you pay, always.</p></details><details><summary>Are retail pieces graded?</summary><p>Every retail piece is Grade A unless its product view says otherwise — in writing.</p></details>
 </div></section>
+
 <footer><div class="wrap">
-<h2 style="color:var(--bg)">Resellers: today's bale list is ready</h2>
-<p style="max-width:560px;opacity:.85;margin-bottom:20px">WhatsApp us for grades and per-piece prices at 20, 50 and 100 pieces — with a video-call count before you pay.</p>
-<a class="btn" href="https://wa.me/2347026733461?text=Hello%20Defix%20Variety%20Stores%2C%20send%20me%20today's%20bale%20list." target="_blank" rel="noopener">Chat on WhatsApp</a>
-<p style="margin-top:30px;font-size:13.5px;opacity:.6">Defix Variety Stores · PORT HARCOURT · NATIONWIDE DELIVERY · Sample website built for Defix Variety Stores — prices and photos are the shop's to confirm.</p>
+<div class="cols">
+<div><h4>Defix Variety Stores</h4><p style="opacity:.85;max-width:340px">Unisex thrift retail with prices in the open, plus graded wholesale bales shipped nationwide from Port Harcourt.</p></div>
+<div><h4>Shop</h4><a href="#shop" onclick="setCat('Men')">Men</a><a href="#shop" onclick="setCat('Women')">Women</a><a href="#shop" onclick="setCat('Variety')">Variety</a></div>
+<div><h4>Visit</h4><p style="opacity:.85">PORT HARCOURT · NATIONWIDE DELIVERY<br>Open daily, 8:30am–8pm</p><a href="https://wa.me/2347026733461" target="_blank" rel="noopener" style="margin-top:8px">Chat on WhatsApp</a></div>
+</div>
+<div class="giant">DEFIX</div>
+<p class="fine">Defix Variety Stores · PORT HARCOURT · NATIONWIDE DELIVERY · Sample website built for Defix Variety Stores — prices and photos are the shop's to confirm.</p>
 </div></footer>
+
+<a class="wafloat" href="https://wa.me/2347026733461?text=Hello%20Defix%20Variety%20Stores%2C%20send%20me%20today's%20bale%20list." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
 
 <div class="modal" id="modal"><div class="box">
 <button class="x" id="closeModal">✕</button>
@@ -138,7 +217,8 @@ header.site .logo{color:#fff}header.site .logo small{color:#9FD8D4}.bagbtn{backg
 <div class="info">
 <h3 id="mName"></h3>
 <p id="mPrice" style="font-size:21px;font-weight:800;margin-top:5px"></p>
-<p id="mNote" style="color:var(--mut);margin-top:10px;font-size:15px"></p>
+<div class="chips" id="mSpec" style="margin-top:10px"></div>
+<p id="mNote" style="color:var(--mut);margin-top:12px;font-size:15px"></p>
 <p id="mDetail" style="margin-top:10px;font-size:14px;border-top:1px solid var(--line);padding-top:12px"></p>
 <p style="font-weight:600;margin-top:16px;font-size:14px">Size</p>
 <div class="sizes" id="mSizes"></div>
@@ -161,27 +241,27 @@ header.site .logo{color:#fff}header.site .logo small{color:#9FD8D4}.bagbtn{backg
 </div></aside>
 <div class="toast" id="toast"></div>
 <script>
-const PRODUCTS=[{"id": 1, "name": "Men's Graphic Tee — White", "cat": "Men", "price": 5000, "old": null, "tag": null, "note": "Clean white graphic tee, heavy cotton. The Defix best-seller three months running.", "img": "img/tee-wear.jpg", "sizes": ["M", "L", "XL", "XXL"]}, {"id": 2, "name": "Men's Denim Jacket", "cat": "Men", "price": 10500, "old": null, "tag": null, "note": "Denim jacket, washed finish. Over tees now, over everything later.", "img": "img/denim-jacket2.jpg", "sizes": ["M", "L", "XL", "XXL"]}, {"id": 3, "name": "Dress Shirts — Box of 3", "cat": "Men", "price": 12000, "old": null, "tag": "Value box", "note": "Three folded dress shirts, office-grade. Colours rotate with stock.", "img": "img/shirt-men.jpg", "sizes": ["M", "L", "XL", "XXL"]}, {"id": 4, "name": "Sneakers — Knit High-Tops", "cat": "Variety", "price": 18000, "old": null, "tag": "Variety", "note": "Light knit high-top sneakers, barely worn. Variety is the name of the store.", "img": "img/hero-denim.jpg", "sizes": ["M", "L", "XL", "XXL"]}, {"id": 5, "name": "Leather Satchel — Flat Lay Set", "cat": "Variety", "price": 12500, "old": null, "tag": null, "note": "Leather satchel with matching purse. Sold as the set in the photo.", "img": "img/jeans-fold.jpg", "sizes": ["M", "L", "XL", "XXL"]}, {"id": 6, "name": "Grey Hoodie Two-Piece", "cat": "Women", "price": 9500, "old": null, "tag": null, "note": "Hoodie and joggers set, soft grey fleece. Unisex fit, honestly.", "img": "img/mom-jeans.jpg", "sizes": ["M", "L", "XL", "XXL"]}, {"id": 7, "name": "Black Tee — Unisex", "cat": "Women", "price": 4500, "old": null, "tag": null, "note": "The plain black tee, worn here with jeans. Everybody's size in stock.", "img": "img/tee-stack.jpg", "sizes": ["M", "L", "XL", "XXL"]}, {"id": 8, "name": "White Tee — Unisex", "cat": "Women", "price": 4200, "old": null, "tag": null, "note": "Crisp white tee, back view shown. Front: clean crew neck.", "img": "img/bodysuit.jpg", "sizes": ["M", "L", "XL", "XXL"]}, {"id": 9, "name": "Jeans — Folded Stack", "cat": "Women", "price": 9000, "old": null, "tag": "From ₦9,000", "note": "Women's jeans from the folded stack — stonewash, dark, black. Pick your wash in the view.", "img": "img/denim-stack2.jpg", "sizes": ["M", "L", "XL", "XXL"]}, {"id": 10, "name": "Store Rail — Mixed Bale", "cat": "Variety", "price": 3500, "old": null, "tag": "Wholesale", "note": "A metre of the mixed rail. Retail ₦3,500 a piece; bale prices start on WhatsApp.", "img": "img/store-wide.jpg", "sizes": ["M", "L", "XL", "XXL"]}];
-const DETAILS={"1": "Grade: A. Fit: regular. Sizes M–XXL while stock lasts.", "2": "Grade: A. Fit: regular. Sizes L–XXL.", "3": "Grade: A. Mixed colours per box. Sizes M–XL.", "4": "Condition: very good. UK 9. One pair.", "5": "Grade: A leather. Satchel + purse set.", "6": "Grade: A. Fit: relaxed. Sizes M–XL.", "7": "Grade: A. Fit: regular unisex. Sizes M–XXL.", "8": "Grade: A. Sizes M–XXL.", "9": "Grade: A. Washes as listed. Sizes 8–16.", "10": "For resellers: mixed bales from 20 pieces. Message for today's bale list."};
+const PRODUCTS=[{"id": 1, "name": "Men's Graphic Tee — White", "cat": "Men", "price": 5000, "old": null, "tag": "Best seller", "note": "Clean white graphic tee, heavy cotton. Best-seller three months running.", "spec": "Grade A · M–XXL", "img": "img/tee-wear.jpg", "feat": true, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 2, "name": "Men's Denim Jacket", "cat": "Men", "price": 10500, "old": null, "tag": null, "note": "Denim jacket, washed finish. Over tees now, over everything later.", "spec": "Grade A · L–XXL", "img": "img/denim-jacket2.jpg", "feat": true, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 3, "name": "Dress Shirts — Box of 3", "cat": "Men", "price": 12000, "old": null, "tag": "Value box", "note": "Three folded dress shirts, office-grade. Colours rotate with stock.", "spec": "Grade A · 3 shirts · M–XL", "img": "img/shirt-men.jpg", "feat": true, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 4, "name": "White Tee + Black Jeans Look", "cat": "Men", "price": 11500, "old": null, "tag": "Full look", "note": "The full look in the photo — white tee, black jeans, sneakers not included.", "spec": "Grade A · Two pieces", "img": "img/mirror-fit.jpg", "feat": true, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 5, "name": "Sneakers — Knit High-Tops", "cat": "Variety", "price": 18000, "old": null, "tag": "One pair", "note": "Light knit high-tops, barely worn. Variety is the name of the store.", "spec": "Very good · UK 9 · One pair", "img": "img/hero-denim.jpg", "feat": false, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 6, "name": "Canvas Sneakers — Tan", "cat": "Variety", "price": 14500, "old": null, "tag": null, "note": "Tan canvas sneakers, clean soles, laces like new.", "spec": "Very good · UK 8–10", "img": "img/sneakers-rack.jpg", "feat": false, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 7, "name": "Phone Cases & Accessories", "cat": "Variety", "price": 3500, "old": null, "tag": "From ₦3,500", "note": "Cases, straps and small accessories — the variety counter.", "spec": "From ₦3,500 · All models", "img": "img/man-shirt.jpg", "feat": false, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 8, "name": "Leather Satchel Set", "cat": "Variety", "price": 12500, "old": null, "tag": null, "note": "Leather satchel with matching purse, sold as the set in the photo.", "spec": "Grade A leather · Set", "img": "img/jeans-fold.jpg", "feat": false, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 9, "name": "Grey Hoodie Two-Piece", "cat": "Women", "price": 9500, "old": null, "tag": null, "note": "Hoodie and joggers, soft grey fleece. Unisex fit, honestly.", "spec": "Grade A · M–XL", "img": "img/mom-jeans.jpg", "feat": false, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 10, "name": "Black Tee — Unisex", "cat": "Women", "price": 4500, "old": null, "tag": null, "note": "The plain black tee, worn here with jeans. Everybody's size in stock.", "spec": "Grade A · M–XXL", "img": "img/tee-stack.jpg", "feat": false, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 11, "name": "White Tee — Unisex", "cat": "Women", "price": 4200, "old": null, "tag": null, "note": "Crisp white tee, back view shown. Front: clean crew neck.", "spec": "Grade A · M–XXL", "img": "img/bodysuit.jpg", "feat": false, "sizes": ["M", "L", "XL", "XXL"]}, {"id": 12, "name": "Women's Jeans — Folded Stack", "cat": "Women", "price": 9000, "old": null, "tag": "From ₦9,000", "note": "Stonewash, dark, black — pick your wash in the view.", "spec": "Grade A · Washes listed · 8–16", "img": "img/denim-stack2.jpg", "feat": false, "sizes": ["M", "L", "XL", "XXL"]}];
+const DETAILS={"1": "Grade A. Fit: regular. Sizes M–XXL while stock lasts.", "2": "Grade A. Fit: regular. Sizes L–XXL.", "3": "Grade A. Mixed colours per box. Sizes M–XL.", "4": "Both clothing pieces, Grade A. Jeans sizes 30–36.", "5": "Condition: very good. UK 9. One pair only.", "6": "Condition: very good. Sizes UK 8, 9, 10 — one pair each.", "7": "Cases from ₦3,500. Tell us your phone model on WhatsApp; we confirm fit before payment.", "8": "Grade A leather. Satchel + purse set.", "9": "Grade A. Fit: relaxed. Sizes M–XL.", "10": "Grade A. Fit: regular unisex. Sizes M–XXL.", "11": "Grade A. Sizes M–XXL.", "12": "Grade A. Washes as listed. Sizes 8–16."};
 
 const fmt=n=>"₦"+n.toLocaleString("en-NG");
 const WA="2347026733461";
 let cat="All", bag={}, current=null, curSize=null, curQty=1;
 const grid=document.getElementById("grid"), countEl=document.getElementById("count");
+function cardHTML(p){return `<article class="card" onclick="openModal(${p.id})">
+  <div class="ph"><img loading="lazy" src="${p.img}" alt="${p.name}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<span class="view">View piece</span></div>
+  <div class="bd"><h3>${p.name}</h3><p class="note">${p.note}</p>
+  <div class="chips">${p.spec.split("·").map(s=>`<span>${s.trim()}</span>`).join("")}</div>
+  <div class="pr"><span><span class="price">${fmt(p.price)}</span>${p.old?` <span class="old">${fmt(p.old)}</span>`:""}</span>
+  <button class="add" onclick="event.stopPropagation();quickAdd(${p.id})">Add to bag</button></div></div></article>`}
 function render(){
  const list=PRODUCTS.filter(p=>cat==="All"||p.cat===cat);
  countEl.textContent="Showing "+list.length+" of "+PRODUCTS.length+" pieces";
- grid.innerHTML=list.map(p=>`<article class="card" onclick="openModal(${p.id})">
-  <div class="ph"><img loading="lazy" src="${p.img}" alt="${p.name}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<span class="view">View piece</span></div>
-  <div class="bd"><h3>${p.name}</h3><p class="note">${p.note}</p>
-  <div class="pr"><span><span class="price">${fmt(p.price)}</span>${p.old?` <span class="old">${fmt(p.old)}</span>`:""}</span>
-  <button class="add" onclick="event.stopPropagation();quickAdd(${p.id})">Add to bag</button></div></div></article>`).join("");
+ grid.innerHTML=list.map(cardHTML).join("");
+ document.getElementById("feat").innerHTML=PRODUCTS.filter(p=>p.feat).map(cardHTML).join("");
 }
-document.getElementById("filters").addEventListener("click",e=>{
- if(e.target.tagName!=="BUTTON")return;
- document.querySelectorAll("#filters button").forEach(b=>b.classList.remove("on"));
- e.target.classList.add("on"); cat=e.target.dataset.cat; render();
-});
+function setCat(c){cat=c;document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.cat===c));render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+document.getElementById("filters").addEventListener("click",e=>{if(e.target.tagName!=="BUTTON")return;setCat(e.target.dataset.cat);document.getElementById("shop").scrollIntoView({behavior:"auto"})});
 function quickAdd(id){const p=PRODUCTS.find(x=>x.id===id);addToBag(id,p.sizes[0]);toast(p.name+" added to your bag")}
 function addToBag(id,size){const k=id+"_"+size;bag[k]=bag[k]||{id,size,qty:0};bag[k].qty++;drawBag()}
 function drawBag(){
@@ -209,6 +289,7 @@ function openModal(id){current=PRODUCTS.find(x=>x.id===id);curSize=current.sizes
  document.getElementById("mPrice").innerHTML=fmt(current.price)+(current.old?` <span class="old">${fmt(current.old)}</span>`:"");
  document.getElementById("mNote").textContent=current.note;
  document.getElementById("mDetail").textContent=DETAILS[id]||"";
+ document.getElementById("mSpec").innerHTML=current.spec.split("·").map(s=>`<span>${s.trim()}</span>`).join("");
  document.getElementById("mSizes").innerHTML=current.sizes.map(s=>`<button class="${s===curSize?"on":""}" onclick="pickSize('${s}')">${s}</button>`).join("");
  const rel=PRODUCTS.filter(x=>x.id!==id&&x.cat===current.cat).slice(0,3);
  document.getElementById("mRelated").innerHTML=rel.map(r=>`<div onclick="openModal(${r.id})" style="cursor:pointer"><img src="${r.img}" alt="${r.name}"><div class="rn">${r.name}</div><div class="rp">${fmt(r.price)}</div></div>`).join("");
