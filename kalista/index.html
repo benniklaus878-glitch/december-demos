@@ -124,6 +124,8 @@ footer .fine{font-size:13px;opacity:.6;margin-top:22px}
 .scrim.on{display:block}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:13px 24px;border-radius:999px;font-weight:600;z-index:90;transition:transform .3s;max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
+.sortsel{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px}
+@media(max-width:640px){.grid,.grid.feat{grid-template-columns:repeat(2,1fr)!important;gap:12px}.card .bd{padding:12px 12px 14px}.card h3{font-size:14.5px}.card .note{font-size:12px}.card .pr{flex-direction:column;align-items:flex-start}.add{width:100%;text-align:center}.gal{grid-template-columns:repeat(3,1fr);gap:9px}.steps{grid-template-columns:1fr 1fr;gap:12px}.cats{grid-template-columns:1fr}.band div{padding:22px}}
 @media(max-width:820px){.story{grid-template-columns:1fr}.modal .box{grid-template-columns:1fr}.modal .box>img{max-height:300px;min-height:0}footer .cols{grid-template-columns:1fr 1fr}section{padding:50px 0}}
 
 .card .tag{background:#5C6242;color:#F5EFDC}
@@ -154,7 +156,9 @@ footer .fine{font-size:13px;opacity:.6;margin-top:22px}
 <section id="shop" style="padding-top:0"><div class="wrap">
 <div class="label">The full shop</div><h2>This week's rail</h2><p class="sub">Tap anything to see it properly — its grade, its fit, and any fault written down before you pay.</p>
 <div class="filters" id="filters"><button class="on" data-cat="All">All</button><button data-cat="Dresses">Dresses</button><button data-cat="Tops">Tops</button><button data-cat="Knits & Sets">Knits & Sets</button></div>
-<p class="count" id="count"></p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p class="count" id="count" style="margin:0"></p>
+<select class="sortsel" id="sort" aria-label="Sort products"><option value="feat">Sort: Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
+<p style="height:14px"></p>
 <div class="grid" id="grid"></div>
 </div></section>
 
@@ -193,6 +197,7 @@ footer .fine{font-size:13px;opacity:.6;margin-top:22px}
 <h2>See the next bale 24 hours early</h2><p>The WhatsApp list shops the new bale a full day before Instagram. One-of-each pieces reward the early — join before bale day.</p>
 <a class="btn wa" href="https://wa.me/2347026733461?text=Hello%20Thrifts%20by%20Kalista%2C%20add%20me%20to%20the%20first-look%20list." target="_blank" rel="noopener">Join on WhatsApp</a></div>
 </div></section>
+
 
 <section style="padding-top:0"><div class="wrap faq">
 <div class="label">Good to know</div><h2>Questions, answered straight</h2>
@@ -246,7 +251,7 @@ const DETAILS={"1": "Grade A — no faults found. Fit: relaxed. One piece only; 
 
 const fmt=n=>"₦"+n.toLocaleString("en-NG");
 const WA="2347026733461";
-let cat="All", bag={}, current=null, curSize=null, curQty=1;
+let cat="All", bag={}, current=null, curSize=null, curQty=1, sortBy="feat";
 const grid=document.getElementById("grid"), countEl=document.getElementById("count");
 function cardHTML(p){return `<article class="card" onclick="openModal(${p.id})">
   <div class="ph"><img loading="lazy" src="${p.img}" alt="${p.name}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<span class="view">View piece</span></div>
@@ -255,7 +260,10 @@ function cardHTML(p){return `<article class="card" onclick="openModal(${p.id})">
   <div class="pr"><span><span class="price">${fmt(p.price)}</span>${p.old?` <span class="old">${fmt(p.old)}</span>`:""}</span>
   <button class="add" onclick="event.stopPropagation();quickAdd(${p.id})">Add to bag</button></div></div></article>`}
 function render(){
- const list=PRODUCTS.filter(p=>cat==="All"||p.cat===cat);
+ let list=PRODUCTS.filter(p=>cat==="All"||p.cat===cat);
+ if(sortBy==="low")list=[...list].sort((a,b)=>a.price-b.price);
+ if(sortBy==="high")list=[...list].sort((a,b)=>b.price-a.price);
+ if(sortBy==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
  countEl.textContent="Showing "+list.length+" of "+PRODUCTS.length+" pieces";
  grid.innerHTML=list.map(cardHTML).join("");
  document.getElementById("feat").innerHTML=PRODUCTS.filter(p=>p.feat).map(cardHTML).join("");
@@ -301,6 +309,7 @@ document.getElementById("mMinus").addEventListener("click",()=>{curQty=Math.max(
 document.getElementById("mPlus").addEventListener("click",()=>{curQty=Math.min(9,curQty+1);document.getElementById("mQty").textContent=curQty});
 document.getElementById("mAdd").addEventListener("click",()=>{for(let i=0;i<curQty;i++)addToBag(current.id,curSize);document.getElementById("modal").classList.remove("on");openDrawer()});
 let toastT;function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+document.getElementById("sort").addEventListener("change",e=>{sortBy=e.target.value;render()});
 render();drawBag();
 
 </script>
